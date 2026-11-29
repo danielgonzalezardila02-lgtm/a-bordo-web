@@ -143,5 +143,8 @@ Cada corrección tiene su commit en el repositorio.
 
 ## Reflexión
 
-<!-- Borrador para que Daniel lo revise y lo reescriba con su voz -->
-La IA me ayudó a recorrer las 15 pantallas con axe y con el teclado mucho más rápido de lo que habría podido a mano, y a encontrar barreras que no veía al diseñar, como el foco escondido detrás de la barra fija o "MIL" leído como un número. También me propuso el código de cada corrección y lo verificó en el navegador. Se equivocó al quitarle el borde al botón secundario: lo vi en las capturas, no me lo avisó. axe dio cero errores, y fiarse solo de eso habría sido un error. Las decisiones de criterio fueron mías: si los grabados son decorativos, si el avatar con una inicial necesita otro nombre y qué arreglar primero. Lo que queda por revisar yo: escucharlo con VoiceOver y decidir qué hacer con las tarjetas de Explorar y los destinos que no coinciden.
+El ejercicio estuvo muy bueno porque me obligó a mirar mi propio proyecto con otros ojos. Pensaba que A bordo era accesible porque lo había diseñado con cuidado, y el escaneo automático me daba la razón con cero errores, pero al probarlo con el teclado y pensando en un lector de pantalla aparecieron barreras que nunca había visto.
+
+La IA me ayudó bastante a entender paso a paso cómo hacer cada cosa: cómo revisar cada checkpoint, qué criterio de WCAG aplicaba, cómo corregirlo en el código y hasta cómo usar git y subir el proyecto a GitHub, algo que no sabía hacer. También se equivocó: en una corrección le quitó el borde a un botón y tuve que pedir un ajuste. Por eso aprendí a no dar nada por bueno sin verlo en el navegador.
+
+Hubo decisiones que tuvieron que ser mías: si los grabados son decorativos o informativos, cómo nombrar el avatar y qué barreras corregir primero. Me quedo con la idea de que la IA acelera mucho el trabajo, pero el criterio de diseño y la revisión final siguen siendo responsabilidad mía.
