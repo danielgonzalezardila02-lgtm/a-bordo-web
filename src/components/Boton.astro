@@ -1,4 +1,9 @@
 ---
-const { href, tipo = 'principal' } = Astro.props;
+// accion: true cuando el botón cambia algo (confirmar, deshacer, cerrar sesión). Se anuncia como "botón".
+// Sin accion, es un enlace que lleva a otra pantalla.
+const { href, tipo = 'principal', accion = false } = Astro.props;
+const clases = ['boton', tipo !== 'principal' && `boton--${tipo}`];
 ---
-<a class:list={['boton', tipo !== 'principal' && `boton--${tipo}`]} href={href}><slot /></a>
+{accion
+  ? <form class="boton-form" action={href} method="get"><button type="submit" class:list={clases}><slot /></button></form>
+  : <a class:list={clases} href={href}><slot /></a>}
