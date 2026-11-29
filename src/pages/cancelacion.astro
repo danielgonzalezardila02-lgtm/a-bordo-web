@@ -25,6 +25,6 @@ const queda = presupuesto.disponible - difReembolso(m.precio);
       <div class="opcion__dif"><span class="t-dato">{conSigno(difReembolso(m.precio))}</span><span class="t-apoyo">si te devuelven los {euro(reembolso)}. Te quedan {euro(queda)} disponibles.</span></div>
     </section>
     <dl>{alternativas.map((a) => <Fila etiqueta={a.nombre} valor={conSigno(difReembolso(a.precio))} />)}</dl>
-    <div class="grupo"><p class="t-apoyo">Hasta que confirmes, tu plan no cambia.</p><Boton href="/confirmacion">Cambiar al tren de las 12:15</Boton></div>
+    <div class="grupo"><p class="t-apoyo">Hasta que confirmes, tu plan no cambia.</p><Boton accion href="/confirmacion">Cambiar al tren de las 12:15</Boton></div>
   </div>
 </Base>

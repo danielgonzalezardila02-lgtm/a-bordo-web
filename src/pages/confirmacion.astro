@@ -19,6 +19,6 @@ const dif = difReembolso(m.precio);
     <section class="grupo" style="gap:4px"><h2 class="t-etiqueta">Qué cambió</h2><p>Llegas a Venecia a las {m.llegada}, a tiempo para el Palacio Ducale.</p></section>
     <dl><Fila etiqueta="Total del viaje" valor={euro(presupuesto.estimado + dif)} /><Fila etiqueta="Disponible" valor={euro(presupuesto.disponible - dif)} /></dl>
     <section class="grupo" style="gap:4px"><h2 class="t-etiqueta">Qué no sabemos</h2><p>Si te devuelven los {euro(reembolso)}, ni cuándo. Si no, te quedan {euro(presupuesto.disponible - m.precio)}. Compruébalo con Trenitalia.</p></section>
-    <div class="grupo"><Boton href="/viaje">Volver al viaje</Boton><Boton href="/cancelacion" tipo="secundario">Deshacer el cambio</Boton></div>
+    <div class="grupo"><Boton href="/viaje">Volver al viaje</Boton><Boton accion href="/cancelacion" tipo="secundario">Deshacer el cambio</Boton></div>
   </div>
 </Base>

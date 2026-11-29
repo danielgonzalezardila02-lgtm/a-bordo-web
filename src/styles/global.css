@@ -59,8 +59,10 @@ img { display: block; max-width: 100%; }
 .enlace { display: inline-flex; align-items: center; min-height: var(--spacing-tactil-min); align-self: flex-start; }
 .avatar { display: grid; place-items: center; width: var(--spacing-tactil-min); height: var(--spacing-tactil-min); border-radius: 50%; border: var(--spacing-divisor) solid currentColor; font-weight: var(--typography-label-md-fontWeight); text-decoration: none; }
 
-.boton { display: flex; align-items: center; justify-content: center; min-height: var(--components-button-primary-height); padding: var(--spacing-s12) var(--spacing-s16); border-radius: var(--rounded-full); background: var(--colors-primary); color: var(--colors-on-primary); font: var(--typography-label-md); text-decoration: none; text-align: center; transition: background-color .15s; }
+.boton { display: flex; align-items: center; justify-content: center; border: 0; min-height: var(--components-button-primary-height); padding: var(--spacing-s12) var(--spacing-s16); border-radius: var(--rounded-full); background: var(--colors-primary); color: var(--colors-on-primary); font: var(--typography-label-md); text-decoration: none; text-align: center; transition: background-color .15s; }
 .boton:hover { background: var(--colors-primary-hover); }
+.boton-form { display: contents; }
+button.boton { width: 100%; cursor: pointer; }
 .boton--secundario { min-height: var(--components-button-secondary-height); background: transparent; color: var(--colors-primary); border: var(--spacing-divisor) solid var(--colors-primary); }
 .boton--secundario:hover { background: var(--colors-linea); }
 .boton--claro { background: var(--colors-surface); color: var(--colors-primary); border: 0; }
