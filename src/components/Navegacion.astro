@@ -1,0 +1,15 @@
+---
+import Icono from './Icono.astro';
+const { activa } = Astro.props;
+const items = [
+  ['Inicio', '/', 'inicio'], ['Viajes', '/viajes', 'viajes'], ['Explorar', '/explorar', 'explorar'],
+  ['Asistente', '/sugerencia', 'asistente'], ['Perfil', '/perfil', 'perfil'],
+];
+---
+<nav class="navegacion" aria-label="Principal">
+  <ul>
+    {items.map(([nombre, ruta, icono]) => (
+      <li><a href={ruta} aria-current={nombre === activa ? 'page' : undefined}><Icono nombre={icono} /><span>{nombre}</span></a></li>
+    ))}
+  </ul>
+</nav>

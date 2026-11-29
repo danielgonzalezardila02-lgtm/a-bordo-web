@@ -1,0 +1,9 @@
+---
+const { estado } = Astro.props;
+---
+<svg class="marca" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" style="margin-right:var(--spacing-s8);vertical-align:-1px">
+  {estado === 'gastado' && <circle cx="7" cy="7" r="6" fill="currentColor" />}
+  {estado === 'comprometido' && <><circle cx="7" cy="7" r="6" stroke-width="1.5" /><path d="M7 1a6 6 0 0 1 0 12z" fill="currentColor" stroke="none" /></>}
+  {estado === 'pendiente' && <circle cx="7" cy="7" r="6" stroke-width="1.5" stroke-dasharray="1.5 2.5" />}
+  {estado === 'disponible' && <circle cx="7" cy="7" r="6" stroke-width="1.5" />}
+</svg>

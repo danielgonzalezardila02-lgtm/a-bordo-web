@@ -1,0 +1,13 @@
+---
+const { estado } = Astro.props;
+const etiquetas: Record<string, string> = { Confirmado: 'Confirmado', Pendiente: 'Pendiente', Cancelado: 'Cancelado', Atención: 'Requiere atención' };
+---
+<span class:list={['estado', { 'estado--critico': estado === 'Atención' }]}>
+  <svg class="marca" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor">
+    {estado === 'Confirmado' && <circle cx="7" cy="7" r="5.5" fill="currentColor" />}
+    {estado === 'Pendiente' && <circle cx="7" cy="7" r="5.5" stroke-width="1.5" stroke-dasharray="1.5 2.5" />}
+    {estado === 'Cancelado' && <path d="M2 2l10 10M12 2L2 12" stroke-width="2" stroke-linecap="round" />}
+    {estado === 'Atención' && <path d="M7 1l6 6-6 6-6-6z" fill="currentColor" stroke="none" />}
+  </svg>
+  {etiquetas[estado]}
+</span>

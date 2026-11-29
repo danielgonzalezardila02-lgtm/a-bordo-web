@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import Boton from "../components/Boton.astro";
+import Fila from "../components/Fila.astro";
+import Grabado from "../components/Grabado.astro";
+const secciones = [
+  ['Tus preferencias', [['Te interesa', 'arquitectura y pintura'], ['Ritmo', 'tranquilo'], ['Moneda', 'euros']]],
+  ['Avisos', [['Cambios en reservas', 'activados'], ['Cambios de precio', 'activados'], ['Ideas para tu viaje', 'activadas']]],
+  ['Cuenta', [['Idioma', 'español'], ['Privacidad', 'ver'], ['Ayuda', 'ver']]],
+] as const;
+---
+<Base titulo="Perfil" tab="Perfil">
+  <div class="contenido">
+    <header style="display:flex;align-items:center;gap:16px"><span class="avatar" style="width:64px;height:64px;background:var(--colors-primary);color:var(--colors-on-primary);font:var(--typography-serif-sub-fontWeight) var(--typography-serif-sub-fontSize) var(--typography-serif-sub-fontFamily)">D</span><h1 class="t-portada">Dani</h1></header>
+    {secciones.map(([t, filas]) => (<section class="grupo"><h2 class="t-sub">{t}</h2><dl>{filas.map(([e, v]) => <Fila etiqueta={e} valor={v} />)}</dl></section>))}
+    <div class="grupo"><Boton href="/estados/sin-viajes" tipo="secundario">Cerrar sesión</Boton><a class="t-nota enlace" href="/creditos" style="align-self:center">Créditos de imágenes</a></div>
+  </div>
+</Base>

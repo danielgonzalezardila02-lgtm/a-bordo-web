@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Boton from "../components/Boton.astro";
+import Fila from "../components/Fila.astro";
+import Grabado from "../components/Grabado.astro";
+import Marca from "../components/Marca.astro";
+import { presupuesto as local, euro } from "../data/viaje";
+import { getViaje } from "../lib/strapi";
+const { viaje, presupuesto } = await getViaje();
+const p = { ...presupuesto, categorias: local.categorias };
+const pct = (n: number) => `flex:${n}`;
+const estados = [['gastado', p.gastado], ['comprometido', p.comprometido], ['pendiente', p.pendiente], ['disponible', p.disponible]] as const;
+---
+<Base titulo="Presupuesto" tab="Viajes">
+  <div class="contenido">
+    <section class="grupo">
+      <h1 class="t-etiqueta">Coste final estimado</h1>
+      <p class="t-cifra">{euro(p.estimado)}</p>
+      <p>Tu límite es {euro(viaje.limite)}. Te quedan {euro(p.disponible)} disponibles.</p>
+      <div class="barra" role="img" aria-label={`Gastado ${euro(p.gastado)}, comprometido ${euro(p.comprometido)}, pendiente ${euro(p.pendiente)}, disponible ${euro(p.disponible)}`} style="margin-top:16px">
+        <span class="gastado" style={pct(p.gastado)}></span><span class="comprometido" style={pct(p.comprometido)}></span><span class="pendiente" style={pct(p.pendiente)}></span><span class="disponible" style={pct(p.disponible)}></span>
+      </div>
+    </section>
+    <dl class="estados-dinero">{estados.map(([n, v]) => <Fila etiqueta={n} valor={euro(v)}><Marca slot="marca" estado={n} /></Fila>)}</dl>
+    <section class="categorias">
+      <h2 class="t-titulo">Por categoría</h2>
+      <dl>{p.categorias.map((c) => <Fila inv etiqueta={c.nombre} valor={euro(c.importe)} />)}</dl>
+    </section>
+  </div>
+</Base>

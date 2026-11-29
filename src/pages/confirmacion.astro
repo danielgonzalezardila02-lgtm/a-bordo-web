@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import Boton from "../components/Boton.astro";
+import Fila from "../components/Fila.astro";
+import Grabado from "../components/Grabado.astro";
+import Billete from "../components/Billete.astro";
+import { getViaje } from "../lib/strapi";
+import { mejorOpcion as m, difReembolso, euro, reembolso } from "../data/viaje";
+const { viaje, presupuesto } = await getViaje();
+const dif = difReembolso(m.precio);
+---
+<Base titulo="Cambio confirmado" tab="Viajes">
+  <section class="portada">
+    <div class="portada__texto"><p class="t-etiqueta">{viaje.nombre}</p><h1 class="t-frase">Cambiaste al tren de las 12:15.</h1></div>
+    <Grabado prioridad src="/img/salute.jpg" alt="Grabado de Santa Maria della Salute en Venecia" alto={300} posicion="center 30%" />
+  </section>
+  <Billete fecha="2 mayo, 12:15" importe={`${euro(m.precio)} pendientes`} />
+  <div class="contenido" style="gap:24px">
+    <section class="grupo" style="gap:4px"><h2 class="t-etiqueta">Qué cambió</h2><p>Llegas a Venecia a las {m.llegada}, a tiempo para el Palacio Ducale.</p></section>
+    <dl><Fila etiqueta="Total del viaje" valor={euro(presupuesto.estimado + dif)} /><Fila etiqueta="Disponible" valor={euro(presupuesto.disponible - dif)} /></dl>
+    <section class="grupo" style="gap:4px"><h2 class="t-etiqueta">Qué no sabemos</h2><p>Si te devuelven los {euro(reembolso)}, ni cuándo. Si no, te quedan {euro(presupuesto.disponible - m.precio)}. Compruébalo con Trenitalia.</p></section>
+    <div class="grupo"><Boton href="/viaje">Volver al viaje</Boton><Boton href="/cancelacion" tipo="secundario">Deshacer el cambio</Boton></div>
+  </div>
+</Base>

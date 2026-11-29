@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import BlockRenderer from "../components/bloques/BlockRenderer.astro";
+import { getHome } from "../lib/strapi";
+
+const home = await getHome();
+---
+<Base titulo="Inicio" tab="Inicio">
+  <BlockRenderer bloques={home.bloques} />
+</Base>

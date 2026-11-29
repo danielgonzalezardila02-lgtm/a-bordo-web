@@ -1,0 +1,23 @@
+---
+import Portada from './Portada.astro';
+import Aviso from './Aviso.astro';
+import EstadoViaje from './EstadoViaje.astro';
+import Sugerencia from './Sugerencia.astro';
+
+const { bloques = [] } = Astro.props;
+const mapa: Record<string, any> = {
+  'bloques.portada': Portada,
+  'bloques.aviso': Aviso,
+  'bloques.estado-viaje': EstadoViaje,
+  'bloques.sugerencia': Sugerencia,
+};
+// La portada, el aviso y la hoja van a ancho completo; el resto, dentro de .contenido.
+const anchos = bloques.filter((b: any) => ['bloques.portada', 'bloques.aviso'].includes(b.__component));
+const resto = bloques.filter((b: any) => !anchos.includes(b));
+---
+{anchos.map((b: any) => { const Bloque = mapa[b.__component]; return Bloque && <Bloque {...b} />; })}
+{resto.length > 0 && (
+  <div class="contenido">
+    {resto.map((b: any) => { const Bloque = mapa[b.__component]; return Bloque && <Bloque {...b} />; })}
+  </div>
+)}

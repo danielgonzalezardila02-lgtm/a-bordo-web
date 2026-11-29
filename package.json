@@ -1,0 +1,17 @@
+{
+  "name": "a-bordo-web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:netlify": "astro build && node scripts/preparar-netlify.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/figtree": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "astro": "^7.4.5"
+  }
+}

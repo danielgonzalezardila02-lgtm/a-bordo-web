@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import Boton from "../components/Boton.astro";
+import Fila from "../components/Fila.astro";
+import Grabado from "../components/Grabado.astro";
+import { presupuesto, euro } from "../data/viaje";
+const coste = 15;
+---
+<Base titulo="Sugerencia" tab="Asistente">
+  <img src="/img/foto-rocco.jpg" alt="Fachada de la Scuola Grande di San Rocco en Venecia" style="width:100%;height:320px;object-fit:cover;border-radius:0 0 32px 32px" />
+  <div class="contenido">
+    <section class="grupo"><p class="t-etiqueta">Tarde libre en Venecia, 4 mayo</p><h1 class="t-titulo">Scuola Grande di San Rocco</h1><p>Encaja en tu tarde de 15:00 a 19:30.</p></section>
+    <dl aria-label="Por qué encaja">
+      <Fila etiqueta="Tiempo" valor="2 h de 4 h 30 libres" /><Fila etiqueta="Distancia" valor="12 min a pie del hotel" /><Fila etiqueta="Tu plan" valor="sin choques" />
+      <Fila etiqueta="Coste" valor={`${euro(coste)} pendientes`} /><Fila etiqueta="Disponible después" valor={euro(presupuesto.disponible - coste)} /><Fila etiqueta="Te interesa" valor="arquitectura y pintura" />
+    </dl>
+    <section class="grupo"><h2 class="t-sub">Cómo queda tu tarde</h2><dl><Fila etiqueta="Salir del hotel" valor="15:00" /><Fila etiqueta="Scuola Grande di San Rocco" valor="15:15–17:15" /><Fila etiqueta="Cena reservada" valor="19:30" /></dl></section>
+    <div class="grupo"><p class="t-apoyo">Hasta que confirmes, tu plan no cambia.</p><Boton href="/viaje">Agregar al itinerario</Boton><Boton href="/explorar" tipo="secundario">Ver otra idea</Boton></div>
+  </div>
+</Base>

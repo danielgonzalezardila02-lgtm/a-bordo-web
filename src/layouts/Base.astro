@@ -1,0 +1,19 @@
+---
+import '../styles/global.css';
+import Navegacion from '../components/Navegacion.astro';
+const { titulo, tab } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1aa7" />
+    <title>{titulo} · A bordo</title>
+    <meta name="description" content="A bordo: cada cambio de tu viaje, entendido en todo el viaje." />
+  </head>
+  <body>
+    <main class="pantalla"><slot /></main>
+    <Navegacion activa={tab} />
+  </body>
+</html>

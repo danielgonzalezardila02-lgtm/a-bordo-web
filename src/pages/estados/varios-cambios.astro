@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import Boton from "../../components/Boton.astro";
+import Fila from "../../components/Fila.astro";
+import Grabado from "../../components/Grabado.astro";
+import { getViaje } from "../../lib/strapi";
+const { viaje } = await getViaje();
+import Reserva from "../../components/Reserva.astro";
+const lista = [
+  { tipo: 'tren', titulo: 'Tren Milán → Venecia', detalle: '2 mayo, 11:10', precio: 59, estado: 'Cancelado' },
+  { tipo: 'hotel', titulo: 'Hotel Cannaregio, Venecia', detalle: 'Check-in desde las 16:00', precio: 950, estado: 'Atención' },
+  { tipo: 'hotel', titulo: 'Hotel Trastevere, Roma', detalle: 'El precio subió 40 €', precio: 720, estado: 'Pendiente' },
+];
+---
+<Base titulo="Varios cambios" tab="Viajes">
+  <section class="portada"><div class="portada__texto" style="padding-bottom:64px"><p class="t-etiqueta">{viaje.nombre}</p><h1 class="t-frase">Hay 3 cambios en tu viaje.</h1></div></section>
+  <section class="hoja"><h2 class="t-titulo">Empieza por el tren del 2 mayo.</h2><p>Es el que vence antes y afecta a tu llegada a Venecia.</p><Boton href="/cancelacion">Ver el cambio</Boton></section>
+  <div class="contenido"><section class="grupo"><h2 class="t-sub">Los 3 cambios</h2><ul>{lista.map((r) => <Reserva r={r} />)}</ul></section></div>
+</Base>

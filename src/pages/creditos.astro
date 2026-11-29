@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import Boton from "../components/Boton.astro";
+import Fila from "../components/Fila.astro";
+import Grabado from "../components/Grabado.astro";
+const fotos = [
+  ['Santa Maria della Salute', 'kallerna', 'CC BY-SA 4.0'],
+  ['Coliseo', 'Acediscovery', 'CC BY 4.0'],
+  ['Alfama, Lisboa', 'madras91', 'CC BY 2.0'],
+  ['Scuola Grande di San Rocco', 'Didier Descouens', 'CC BY-SA 4.0'],
+];
+---
+<Base titulo="Créditos" tab="Perfil">
+  <div class="contenido">
+    <h1 class="t-titulo">Créditos de imágenes</h1>
+    <p>Fotos de Wikimedia Commons, recortadas y con cambios de color. Los grabados se generaron con IA. Todas las cifras de esta maqueta son ilustrativas.</p>
+    <dl>{fotos.map(([f, a, l]) => <Fila etiqueta={f} valor={`${a}, ${l}`} />)}</dl>
+  </div>
+</Base>

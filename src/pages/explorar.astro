@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import Boton from "../components/Boton.astro";
+import Fila from "../components/Fila.astro";
+import Grabado from "../components/Grabado.astro";
+import { getViaje } from "../lib/strapi";
+const { viaje } = await getViaje();
+const lugares = [
+  ['/img/foto-rocco.jpg', 'Scuola Grande di San Rocco', 'Venecia, a 12 min de tu hotel', '15 € pendientes', '/sugerencia'],
+  ['/img/foto-salute.jpg', 'Santa Maria della Salute', 'Venecia, a 20 min de tu hotel', 'sin coste', ''],
+  ['/img/foto-coliseo.jpg', 'Subida al tercer nivel del Coliseo', 'Roma, junto a tu visita del 8 mayo', '30 € pendientes', ''],
+];
+---
+<Base titulo="Explorar" tab="Explorar">
+  <section class="portada portada--marfil"><div class="portada__texto"><h1 class="t-portada">Explorar</h1><p>Ideas que encajan en {viaje.nombre}.</p></div><Grabado src="/img/coliseo-entero.jpg" alt="Grabado del Coliseo con montañas al fondo" alto={280} tono="tinta" posicion="center 72%" /></section>
+  <section class="hoja hoja--cobalto"><h2 class="t-titulo">Te falta el hotel de Roma.</h2><p>Del 7 al 12 mayo, con 720 € estimados.</p><Boton href="/reservas" tipo="claro">Buscar alojamiento</Boton></section>
+  <div class="contenido">
+    <h2 class="t-titulo">En tu ruta</h2>
+    {lugares.map(([src, t, d, i, href]) => (
+      href
+        ? <a class="lugar" href={href}><img src={src} alt="" loading="lazy" decoding="async" /><div><h3 class="t-sub">{t}</h3><p class="t-apoyo">{d}</p><p class="t-etiqueta">{i}</p></div></a>
+        : <article class="lugar"><img src={src} alt="" loading="lazy" decoding="async" /><div><h3 class="t-sub">{t}</h3><p class="t-apoyo">{d}</p><p class="t-etiqueta">{i}</p></div></article>
+    ))}
+  </div>
+</Base>

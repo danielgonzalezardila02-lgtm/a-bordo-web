@@ -1,0 +1,9 @@
+---
+import { media } from '../../lib/strapi';
+const { imagen, imagen_alt, titulo, enlace } = Astro.props;
+---
+<section class="grupo">
+  {imagen && <img src={media(imagen)} alt={imagen_alt} loading="lazy" decoding="async" style="width:100%;height:192px;object-fit:cover;border-radius:16px" />}
+  <h2 class="t-sub">{titulo}</h2>
+  {enlace && <a class="t-etiqueta enlace" href={enlace.url}>{enlace.texto}</a>}
+</section>

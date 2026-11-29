@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import Boton from "../components/Boton.astro";
+import Fila from "../components/Fila.astro";
+import Grabado from "../components/Grabado.astro";
+import { getViaje } from "../lib/strapi";
+const { viaje, totales } = await getViaje();
+---
+<Base titulo="Viajes" tab="Viajes">
+  <div class="contenido">
+    <h1 class="t-portada">Tus viajes</h1>
+    <a class="tarjeta-viaje" href="/viaje">
+      <div class="duotono" style="height:240px"><img src="/img/foto-coliseo.jpg" alt="" /></div>
+      <div class="tarjeta-viaje__datos"><h2 class="t-sub">{viaje.nombre}</h2><p style="font-size:14px">27 abr al 12 mayo, {totales.confirmadas} de {totales.reservas} reservas confirmadas</p></div>
+    </a>
+    <article class="tarjeta-viaje">
+      <div class="duotono"><img src="/img/foto-lisboa.jpg" alt="" loading="lazy" decoding="async" /></div>
+      <div class="tarjeta-viaje__datos"><h2 class="t-sub">Lisboa y Oporto</h2><p style="font-size:14px">8 al 14 oct, 1 de 6 reservas confirmadas</p></div>
+    </article>
+    <section class="grupo"><h2 class="t-seccion">En curso</h2><p>No tienes viajes en curso.</p></section>
+    <section class="grupo"><h2 class="t-seccion">Pasados</h2><dl><Fila etiqueta="Marruecos" valor="marzo 2026" /><Fila etiqueta="Sicilia" valor="sept 2025" /></dl></section>
+  </div>
+</Base>

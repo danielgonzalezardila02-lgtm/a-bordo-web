@@ -1,0 +1,4 @@
+---
+const { href, tipo = 'principal' } = Astro.props;
+---
+<a class:list={['boton', tipo !== 'principal' && `boton--${tipo}`]} href={href}><slot /></a>

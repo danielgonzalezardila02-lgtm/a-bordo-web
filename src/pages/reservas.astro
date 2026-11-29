@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import Boton from "../components/Boton.astro";
+import Fila from "../components/Fila.astro";
+import Grabado from "../components/Grabado.astro";
+import Reserva from "../components/Reserva.astro";
+import { getViaje } from "../lib/strapi";
+const { reservasPorDia, totales: t } = await getViaje();
+---
+<Base titulo="Reservas" tab="Viajes">
+  <div class="contenido">
+    <section class="grupo"><h1 class="t-portada">Reservas</h1><p>{t.confirmadas} confirmadas, {t.pendientes} pendientes, {t.canceladas} cancelada y {t.atencion} requiere atención.</p></section>
+    <Grabado src="/img/como.jpg" alt="Grabado del Lago de Como" alto={208} tono="tinta" posicion="center 62%" />
+    {reservasPorDia.map((d) => (
+      <section class="grupo" style="gap:0"><h2 class="t-sub">{d.dia}</h2><ul>{d.reservas.map((r) => <Reserva r={r} />)}</ul></section>
+    ))}
+  </div>
+</Base>

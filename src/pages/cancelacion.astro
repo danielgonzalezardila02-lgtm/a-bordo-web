@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Boton from "../components/Boton.astro";
+import Fila from "../components/Fila.astro";
+import Grabado from "../components/Grabado.astro";
+import Billete from "../components/Billete.astro";
+import { getViaje, getHome } from "../lib/strapi";
+import { alternativas, mejorOpcion as m, difReembolso, conSigno, euro, reembolso } from "../data/viaje";
+const { viaje, presupuesto } = await getViaje();
+const aviso = (await getHome()).bloques.find((b) => b.__component === "bloques.aviso");
+const queda = presupuesto.disponible - difReembolso(m.precio);
+---
+<Base titulo="Cancelación del tren" tab="Viajes">
+  <section class="portada">
+    <div class="portada__texto"><p class="t-etiqueta">{viaje.nombre}</p><h1 class="t-frase">{aviso?.titulo}</h1></div>
+    <Grabado prioridad src="/img/salute.jpg" alt="Grabado de Santa Maria della Salute en Venecia" alto={300} posicion="center 30%" ancho="100%" />
+  </section>
+  <Billete fecha="2 mayo, 11:10" importe={`${euro(reembolso)} pagados`} cancelado />
+  <div class="contenido" style="gap:24px">
+    <section class="grupo" style="gap:4px"><h2 class="t-etiqueta">Qué afecta</h2><p>Tu llegada a Venecia y la visita al Palacio Ducale de las 16:30.</p></section>
+    <section class="grupo" style="gap:4px"><h2 class="t-etiqueta">Qué no sabemos</h2><p>El motivo. Si te devuelven los {euro(reembolso)}, ni cuándo.</p></section>
+    <section class="opcion">
+      <h2 class="t-sub">Puedes cambiar al {m.nombre}</h2>
+      <p>Llegas a las {m.llegada}, a tiempo para la visita.</p>
+      <div class="opcion__dif"><span class="t-dato">{conSigno(difReembolso(m.precio))}</span><span class="t-apoyo">si te devuelven los {euro(reembolso)}. Te quedan {euro(queda)} disponibles.</span></div>
+    </section>
+    <dl>{alternativas.map((a) => <Fila etiqueta={a.nombre} valor={conSigno(difReembolso(a.precio))} />)}</dl>
+    <div class="grupo"><p class="t-apoyo">Hasta que confirmes, tu plan no cambia.</p><Boton href="/confirmacion">Cambiar al tren de las 12:15</Boton></div>
+  </div>
+</Base>

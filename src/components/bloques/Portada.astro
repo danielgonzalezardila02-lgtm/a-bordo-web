@@ -1,0 +1,15 @@
+---
+import Grabado from '../Grabado.astro';
+import { media } from '../../lib/strapi';
+const { viaje, grabado, grabado_alt, grabado_posicion } = Astro.props;
+const dias = viaje?.fecha_inicio ? Math.ceil((new Date(viaje.fecha_inicio).getTime() - Date.now()) / 86400000) : null;
+---
+<section class="portada">
+  <div class="portada__texto">
+    <div class="portada__fila"><span class="t-etiqueta">Hola, Dani</span><a class="avatar" href="/perfil" aria-label="Ir a tu perfil">D</a></div>
+    {dias !== null && dias > 0 && <p class="t-etiqueta">Faltan {dias} días</p>}
+    <h1 class="t-portada">{viaje?.nombre}</h1>
+    <p>{viaje?.fechas}</p>
+  </div>
+  {grabado && <Grabado prioridad src={media(grabado)} alt={grabado_alt} alto={340} ancho="78%" posicion={grabado_posicion} />}
+</section>

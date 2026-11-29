@@ -1,0 +1,16 @@
+---
+const { nombre, tam = 24 } = Astro.props;
+const trazos: Record<string, string> = {
+  inicio: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+  viajes: '<path d="M3 13l18-8-5 16-4-6-9-2z"/>',
+  explorar: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  asistente: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  perfil: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  vuelo: '<path d="M3 13l18-8-5 16-4-6-9-2z"/>',
+  tren: '<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l2-4M15 21l-2-4"/>',
+  hotel: '<path d="M3 7v12M3 16h18M21 19v-7a3 3 0 0 0-3-3h-7v7"/><circle cx="7" cy="11.5" r="1.75"/>',
+  actividad: '<path d="M3 9V7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a3 3 0 0 0 0 6v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a3 3 0 0 0 0-6z"/><path d="M13 6v12"/>',
+  atras: '<path d="M15 18l-6-6 6-6"/>',
+};
+---
+<svg width={tam} height={tam} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={trazos[nombre]} />

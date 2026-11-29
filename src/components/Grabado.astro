@@ -1,0 +1,6 @@
+---
+const { src, alt, alto, prioridad = false, tono = 'blanco', posicion = 'center top', ancho = '100%', alinear = 'auto' } = Astro.props;
+---
+<div class:list={['grabado', `grabado--${tono}`]} style={`height:${alto}px`}>
+  <img src={src} alt={alt} decoding="async" loading={prioridad ? "eager" : "lazy"} fetchpriority={prioridad ? "high" : undefined} style={`width:${ancho};margin-inline-start:${alinear};height:100%;object-fit:cover;object-position:${posicion}`} />
+</div>

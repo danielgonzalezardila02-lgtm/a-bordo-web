@@ -1,0 +1,11 @@
+---
+import Icono from './Icono.astro';
+import Estado from './Estado.astro';
+import { euro } from '../data/viaje';
+const { r } = Astro.props;
+---
+<li class="reserva">
+  <Icono nombre={r.tipo} />
+  <div class="reserva__datos"><p class="t-etiqueta">{r.titulo}</p><p class="t-apoyo">{r.detalle}</p></div>
+  <div class="reserva__precio"><span class="t-etiqueta">{euro(r.precio)}</span><Estado estado={r.estado} /></div>
+</li>

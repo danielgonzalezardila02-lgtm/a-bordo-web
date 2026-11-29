@@ -1,0 +1,9 @@
+---
+import Boton from '../Boton.astro';
+const { titulo, texto, boton } = Astro.props;
+---
+<section class="hoja">
+  <h2 class="t-titulo">{titulo}</h2>
+  {texto && <p>{texto}</p>}
+  {boton && <Boton href={boton.url}>{boton.texto}</Boton>}
+</section>

@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+import Boton from "../../components/Boton.astro";
+import Fila from "../../components/Fila.astro";
+import Grabado from "../../components/Grabado.astro";
+---
+<Base titulo="Sin viajes" tab="Inicio">
+  <section class="portada">
+    <div class="portada__texto"><p class="t-etiqueta">Hola, Dani</p><h1 class="t-frase">Aún no tienes viajes.</h1></div>
+    <Grabado prioridad src="/img/duomo.jpg" alt="Grabado del Duomo de Milán" alto={340} ancho="78%" posicion="center 8%" />
+  </section>
+  <section class="hoja"><h2 class="t-titulo">Crea tu primer viaje.</h2><p>Agrega tus reservas y verás cómo encaja cada cambio en todo el viaje.</p><Boton href="/">Crear viaje</Boton></section>
+</Base>

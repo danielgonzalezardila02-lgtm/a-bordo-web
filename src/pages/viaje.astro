@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import Boton from "../components/Boton.astro";
+import Fila from "../components/Fila.astro";
+import Grabado from "../components/Grabado.astro";
+import Estado from "../components/Estado.astro";
+import { etapas, euro } from "../data/viaje";
+import { getViaje, getHome } from "../lib/strapi";
+const { viaje, presupuesto, totales } = await getViaje();
+const aviso = (await getHome()).bloques.find((b) => b.__component === "bloques.aviso");
+---
+<Base titulo={viaje.nombre} tab="Viajes">
+  <section class="portada portada--marfil">
+    <div class="portada__texto"><h1 class="t-portada">{viaje.nombre}</h1><p class="t-apoyo">{viaje.destinos}, {viaje.fechas.toLowerCase()}</p></div>
+    <Grabado prioridad src="/img/coliseo.jpg" alt="Grabado del Coliseo de Roma" alto={392} tono="tinta" posicion="center 14%" />
+  </section>
+  <section class="hoja hoja--cobalto">
+    <h2 class="t-titulo">{aviso?.titulo}</h2>
+    <Boton href="/cancelacion" tipo="claro">Ver el cambio</Boton>
+  </section>
+  <div class="contenido">
+    <section class="grupo">
+      <h2 class="t-titulo">Tu ruta</h2>
+      {etapas.map((e) => (
+        <article class="etapa">
+          <div class="etapa__fecha"><p class="t-dato">{e.dia}</p><p class="t-apoyo">{e.mes}</p></div>
+          <div class="etapa__datos"><h3 class="t-seccion">{e.ciudad}</h3><p class="t-apoyo">{e.detalle}</p><Estado estado={e.estado} />{'transporte' in e && <p style="font-size:14px">{e.transporte}</p>}</div>
+        </article>
+      ))}
+    </section>
+    <dl>
+      <Fila etiqueta="Coste final estimado" valor={euro(presupuesto.estimado)} />
+      <Fila etiqueta="Disponible" valor={euro(presupuesto.disponible)} />
+      <Fila etiqueta="Reservas confirmadas" valor={`${totales.confirmadas} de ${totales.reservas}`} />
+    </dl>
+    <div class="grupo"><Boton href="/reservas" tipo="secundario">Ver reservas</Boton><Boton href="/presupuesto" tipo="secundario">Ver presupuesto</Boton></div>
+  </div>
+</Base>

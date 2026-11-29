@@ -1,0 +1,11 @@
+---
+import { euro } from '../../data/viaje';
+const { viaje, etiqueta_reservas, etiqueta_disponible } = Astro.props;
+const reservas = viaje?.reservas ?? [];
+const confirmadas = reservas.filter((r: any) => r.estado === 'confirmado').length;
+const disponible = viaje ? viaje.limite - (viaje.gastado + viaje.comprometido + viaje.pendiente) : 0;
+---
+<section class="grupo" aria-label="Estado de tu viaje" style="flex-direction:row;gap:24px">
+  <div style="flex:1"><p class="t-dato">{confirmadas} de {reservas.length}</p><p class="t-apoyo">{etiqueta_reservas}</p></div>
+  <div style="flex:1"><p class="t-dato">{euro(disponible)}</p><p class="t-apoyo">{etiqueta_disponible}</p></div>
+</section>

@@ -1,0 +1,253 @@
+---
+import '../styles/global.css';
+import tokensCss from '../styles/tokens.css?raw';
+import Billete from '../components/Billete.astro';
+import Boton from '../components/Boton.astro';
+import Estado from '../components/Estado.astro';
+import Fila from '../components/Fila.astro';
+import Grabado from '../components/Grabado.astro';
+import Icono from '../components/Icono.astro';
+import Marca from '../components/Marca.astro';
+import Navegacion from '../components/Navegacion.astro';
+import Reserva from '../components/Reserva.astro';
+import { alternativas, conSigno, difReembolso, euro, presupuesto, reembolso, reservasPorDia, viaje } from '../data/viaje';
+
+const tokens = [...tokensCss.matchAll(/^\s*(--[\w-]+):\s*(.+);$/gm)].map(([, nombre, valor]) => ({ nombre, valor }));
+const grupo = (g: string) => tokens.filter((t) => t.nombre.startsWith(`--${g}-`));
+const valor = (nombre: string) => tokens.find((t) => t.nombre === nombre)?.valor ?? '';
+const px = (nombre: string) => Number.parseInt(valor(nombre));
+
+const propiedades = ['fontFamily', 'fontSize', 'fontWeight', 'lineHeight'];
+const estilos = grupo('typography').filter((t) => !propiedades.some((p) => t.nombre.endsWith(`-${p}`)));
+
+const iconos = ['inicio', 'viajes', 'explorar', 'asistente', 'perfil', 'vuelo', 'tren', 'hotel', 'actividad', 'atras'];
+const estados = ['Confirmado', 'Pendiente', 'Cancelado', 'Atención'];
+const marcas = ['gastado', 'comprometido', 'pendiente', 'disponible'];
+const alternativa = alternativas[0];
+const categoria = presupuesto.categorias[0];
+const reserva = reservasPorDia[0].reservas[0];
+const menuComponentes = [
+  { id: 'c-boton', nombre: 'Boton' },
+  { id: 'c-boton-secundario', nombre: 'Boton tipo="secundario"' },
+  { id: 'c-boton-claro', nombre: 'Boton tipo="claro"' },
+  { id: 'c-fila', nombre: 'Fila' },
+  { id: 'c-fila-inv', nombre: 'Fila inv' },
+  { id: 'c-fila-con-marca', nombre: 'Fila con Marca' },
+  { id: 'c-estado', nombre: 'Estado' },
+  { id: 'c-reserva', nombre: 'Reserva' },
+  { id: 'c-icono', nombre: 'Icono' },
+  { id: 'c-billete', nombre: 'Billete' },
+  { id: 'c-billete-cancelado', nombre: 'Billete cancelado' },
+  { id: 'c-grabado-tono-blanco', nombre: 'Grabado tono="blanco"' },
+  { id: 'c-grabado-tono-tinta', nombre: 'Grabado tono="tinta"' },
+  { id: 'c-navegacion-viajes', nombre: 'Navegacion activa="Viajes"' },
+];
+const menuSecciones = [
+  { id: 'tokens', nombre: 'Tokens' },
+  { id: 'tipografia', nombre: 'Tipografía' },
+  { id: 'componentes', nombre: 'Componentes' },
+  { id: 'bloques', nombre: 'Bloques' },
+];
+const altoGrabado = px('--spacing-s64') * 3;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guía del design system · A bordo</title>
+  </head>
+  <body class="ui">
+    <h1 class="ui-titulo">Guía del design system</h1>
+    <aside class="ui-lateral">
+      <nav class="ui-menu" aria-label="Navegar la guía">
+        <ul class="ui-menu-lista">
+          {menuSecciones.map((m) => (
+            <li>
+              <a class="ui-menu-seccion" href={`#${m.id}`}>{m.nombre}</a>
+              {m.id === 'componentes' && (
+                <ul class="ui-menu-sublista">
+                  {menuComponentes.map((c) => <li><a class="ui-menu-componente" href={`#${c.id}`}>{c.nombre}</a></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+    <main class="ui-contenido">
+
+    <section class="ui-seccion" id="tokens">
+      <h2 class="ui-seccion-titulo">Tokens</h2>
+
+      <h3 class="ui-subtitulo">colors</h3>
+      <div class="ui-rejilla">
+        {grupo('colors').map((t) => (
+          <article class="ui-token">
+            <div class="ui-color" style={`background:var(${t.nombre})`}></div>
+            <p class="ui-nombre">{t.nombre}</p>
+            <p class="ui-valor">{t.valor}</p>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="ui-subtitulo">rounded</h3>
+      <div class="ui-rejilla">
+        {grupo('rounded').map((t) => (
+          <article class="ui-token">
+            <div class="ui-radio" style={`border-radius:var(${t.nombre})`}></div>
+            <p class="ui-nombre">{t.nombre}</p>
+            <p class="ui-valor">{t.valor}</p>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="ui-subtitulo">spacing</h3>
+      <div class="ui-rejilla">
+        {grupo('spacing').map((t) => (
+          <article class="ui-token">
+            <div class="ui-espacio" style={`width:var(${t.nombre})`}></div>
+            <p class="ui-nombre">{t.nombre}</p>
+            <p class="ui-valor">{t.valor}</p>
+          </article>
+        ))}
+      </div>
+
+      {['typography', 'components'].map((g) => (
+        <details class="ui-detalle">
+          <summary class="ui-subtitulo">{g} · {grupo(g).length} tokens</summary>
+          <dl class="ui-lista">
+            {grupo(g).map((t) => (
+              <div class="ui-par"><dt class="ui-nombre">{t.nombre}</dt><dd class="ui-valor">{t.valor}</dd></div>
+            ))}
+          </dl>
+        </details>
+      ))}
+    </section>
+
+    <section class="ui-seccion" id="tipografia">
+      <h2 class="ui-seccion-titulo">Tipografía</h2>
+      <div class="ui-columna">
+        {estilos.map((t) => (
+          <article class="ui-muestra">
+            <p class="ui-nombre">{t.nombre}</p>
+            <p class="ui-valor">{propiedades.map((p) => valor(`${t.nombre}-${p}`)).join(' · ')}</p>
+            <p style={`font:var(${t.nombre})`}>{viaje.nombre}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ui-seccion" id="componentes">
+      <h2 class="ui-seccion-titulo">Componentes</h2>
+      <div class="ui-rejilla">
+        <article class="ui-muestra" id="c-boton">
+          <p class="ui-nombre">Boton</p>
+          <Boton href="#componentes">Ver el cambio</Boton>
+        </article>
+        <article class="ui-muestra" id="c-boton-secundario">
+          <p class="ui-nombre">Boton tipo="secundario"</p>
+          <Boton href="#componentes" tipo="secundario">Ver el cambio</Boton>
+        </article>
+        <article class="ui-muestra" id="c-boton-claro">
+          <p class="ui-nombre">Boton tipo="claro"</p>
+          <div class="ui-cobalto"><Boton href="#componentes" tipo="claro">Ver el cambio</Boton></div>
+        </article>
+        <article class="ui-muestra" id="c-fila">
+          <p class="ui-nombre">Fila</p>
+          <dl><Fila etiqueta={alternativa.nombre} valor={conSigno(difReembolso(alternativa.precio))} /></dl>
+        </article>
+        <article class="ui-muestra" id="c-fila-inv">
+          <p class="ui-nombre">Fila inv</p>
+          <div class="ui-cobalto"><dl><Fila inv etiqueta={categoria.nombre} valor={euro(categoria.importe)} /></dl></div>
+        </article>
+        <article class="ui-muestra" id="c-fila-con-marca">
+          <p class="ui-nombre">Fila con Marca</p>
+          <dl>
+            {marcas.map((m) => <Fila etiqueta={m} valor={euro(presupuesto[m as keyof typeof presupuesto] as number)}><Marca slot="marca" estado={m} /></Fila>)}
+          </dl>
+        </article>
+        <article class="ui-muestra" id="c-estado">
+          <p class="ui-nombre">Estado</p>
+          <div class="ui-pila">{estados.map((e) => <Estado estado={e} />)}</div>
+        </article>
+        <article class="ui-muestra" id="c-reserva">
+          <p class="ui-nombre">Reserva</p>
+          <ul><Reserva r={reserva} /></ul>
+        </article>
+        <article class="ui-muestra" id="c-icono">
+          <p class="ui-nombre">Icono</p>
+          <div class="ui-iconos">
+            {iconos.map((i) => <div class="ui-icono"><Icono nombre={i} /><span class="ui-valor">{i}</span></div>)}
+          </div>
+        </article>
+        <article class="ui-muestra" id="c-billete">
+          <p class="ui-nombre">Billete</p>
+          <div class="ui-billete"><Billete fecha="2 mayo, 11:10" importe={`${euro(reembolso)} pagados`} /></div>
+        </article>
+        <article class="ui-muestra" id="c-billete-cancelado">
+          <p class="ui-nombre">Billete cancelado</p>
+          <div class="ui-billete"><Billete fecha="2 mayo, 11:10" importe={`${euro(reembolso)} pagados`} cancelado /></div>
+        </article>
+        <article class="ui-muestra" id="c-grabado-tono-blanco">
+          <p class="ui-nombre">Grabado tono="blanco"</p>
+          <Grabado src="/img/duomo.jpg" alt="Grabado del Duomo de Milán" alto={altoGrabado} posicion="center 8%" />
+        </article>
+        <article class="ui-muestra" id="c-grabado-tono-tinta">
+          <p class="ui-nombre">Grabado tono="tinta"</p>
+          <Grabado src="/img/como.jpg" alt="Grabado del Lago de Como" alto={altoGrabado} tono="tinta" posicion="center 62%" />
+        </article>
+        <article class="ui-muestra" id="c-navegacion-viajes">
+          <p class="ui-nombre">Navegacion activa="Viajes"</p>
+          <div class="ui-navegacion"><Navegacion activa="Viajes" /></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ui-seccion" id="bloques">
+      <h2 class="ui-seccion-titulo">Bloques</h2>
+      <p class="ui-valor">pendiente</p>
+    </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(html) { background: var(--colors-surface); }
+  .ui { display: flex; flex-wrap: wrap; gap: var(--spacing-s32) var(--spacing-s48); padding: var(--spacing-s48) var(--spacing-margen-pantalla); background: var(--colors-surface); color: var(--colors-on-surface); }
+  .ui-titulo { flex-basis: 100%; font: var(--typography-serif-hero); }
+  .ui-lateral { flex: 0 0 auto; }
+  .ui-menu { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding-block: var(--spacing-s24); }
+  .ui-menu-lista { display: flex; flex-direction: column; gap: var(--spacing-s16); }
+  .ui-menu-sublista { display: flex; flex-direction: column; gap: var(--spacing-s4); margin-top: var(--spacing-s8); padding-inline-start: var(--spacing-s12); border-inline-start: var(--spacing-divisor) solid var(--colors-linea); }
+  .ui-menu-seccion { font: var(--typography-label-lg); color: var(--colors-primary); text-decoration: none; }
+  .ui-menu-componente { font: var(--typography-caption); color: var(--colors-apoyo); text-decoration: none; }
+  .ui-menu-seccion:hover, .ui-menu-componente:hover { color: var(--colors-primary); text-decoration: underline; }
+  .ui-contenido { flex: 1 1 var(--spacing-pantalla-ancho); display: flex; flex-direction: column; gap: var(--spacing-s64); isolation: isolate; }
+  .ui-seccion { display: flex; flex-direction: column; gap: var(--spacing-s24); padding-top: var(--spacing-s24); border-top: var(--spacing-divisor) solid var(--colors-primary); }
+  .ui-seccion-titulo { font: var(--typography-serif-titulo); }
+  .ui-subtitulo { font: var(--typography-label-lg); }
+  .ui-nombre { font: var(--typography-caption-strong); overflow-wrap: anywhere; }
+  .ui-valor { font: var(--typography-caption); color: var(--colors-apoyo); overflow-wrap: anywhere; }
+
+  .ui-rejilla { display: flex; flex-wrap: wrap; gap: var(--spacing-s32); }
+  .ui-columna { display: flex; flex-direction: column; gap: var(--spacing-s32); }
+  .ui-token, .ui-muestra { display: flex; flex-direction: column; gap: var(--spacing-s8); }
+  .ui-token, .ui-rejilla > .ui-muestra { width: var(--spacing-pantalla-ancho); max-width: 100%; }
+
+  .ui-color, .ui-radio { height: var(--spacing-s64); border: var(--spacing-divisor) solid var(--colors-linea); }
+  .ui-radio { border-color: var(--colors-primary); }
+  .ui-espacio { height: var(--spacing-s8); max-width: 100%; background: var(--colors-primary); }
+
+  .ui-detalle { display: flex; flex-direction: column; gap: var(--spacing-s12); }
+  .ui-lista { display: flex; flex-direction: column; margin-top: var(--spacing-s12); }
+  .ui-par { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-s12); padding-block: var(--spacing-s8); border-top: var(--spacing-divisor) solid var(--colors-linea); }
+  .ui-par dd { margin: 0; }
+
+  .ui-cobalto { padding: var(--spacing-s24); border-radius: var(--rounded-lg); background: var(--colors-primary); color: var(--colors-on-primary); }
+  .ui-pila { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-s8); }
+  .ui-iconos { display: flex; flex-wrap: wrap; gap: var(--spacing-s16); }
+  .ui-icono { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-s4); }
+  .ui-billete :global(.billete) { margin-top: 0; }
+  .ui-navegacion :global(.navegacion) { position: static; transform: none; padding: 0; }
+</style>

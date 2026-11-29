@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import Boton from "../../components/Boton.astro";
+import Fila from "../../components/Fila.astro";
+import Grabado from "../../components/Grabado.astro";
+import { getViaje } from "../../lib/strapi";
+const { viaje } = await getViaje();
+---
+<Base titulo="Error de carga" tab="Inicio">
+  <div class="contenido">
+    <section class="grupo"><p class="t-etiqueta">{viaje.nombre}</p><h1 class="t-titulo">No pudimos actualizar tu viaje.</h1><p>Tu plan anterior sigue guardado. Última actualización: hoy, 09:40.</p></section>
+    <Grabado src="/img/como.jpg" alt="Grabado del Lago de Como" alto={208} tono="tinta" posicion="center 12%" />
+    <div class="grupo"><Boton href="/">Actualizar el viaje</Boton><Boton href="/viaje" tipo="secundario">Ver el plan guardado</Boton></div>
+  </div>
+</Base>

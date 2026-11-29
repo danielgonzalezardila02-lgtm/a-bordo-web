@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import Boton from "../../components/Boton.astro";
+import Fila from "../../components/Fila.astro";
+import Grabado from "../../components/Grabado.astro";
+---
+<Base titulo="Viaje en curso" tab="Inicio">
+  <section class="portada">
+    <div class="portada__texto"><p class="t-etiqueta">Día 8 de 16</p><h1 class="t-frase">Hoy en Venecia</h1></div>
+    <Grabado prioridad src="/img/salute.jpg" alt="Grabado de Santa Maria della Salute en Venecia" alto={300} posicion="center 30%" />
+  </section>
+  <section class="hoja"><h2 class="t-titulo">Tienes libre la tarde.</h2><p>De 15:00 a 19:30, sin nada reservado.</p><Boton href="/sugerencia">Ver la sugerencia</Boton></section>
+  <div class="contenido"><section class="grupo"><h2 class="t-sub">Próximo en tu viaje</h2><dl><Fila etiqueta="Cena reservada" valor="hoy, 19:30" /><Fila etiqueta="Tren a Roma" valor="7 mayo, 10:25" /><Fila etiqueta="Disponible" valor="142 €" /></dl></section></div>
+</Base>
