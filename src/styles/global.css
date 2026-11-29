@@ -21,7 +21,7 @@
   --typography-serif-sub-fontFamily: 'Instrument Serif', Georgia, serif;
 }
 * { box-sizing: border-box; }
-html { background: var(--colors-primary-hover); -webkit-text-size-adjust: 100%; }
+html { background: var(--colors-primary-hover); -webkit-text-size-adjust: 100%; scroll-padding-bottom: 112px; /* WCAG 2.4.11: la barra fija no tapa el foco */ }
 body { margin: 0; font: var(--typography-body-lg); color: var(--colors-primary); font-variant-numeric: tabular-nums; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
